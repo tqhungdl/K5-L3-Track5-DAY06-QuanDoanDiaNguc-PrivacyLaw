@@ -29,10 +29,10 @@ Nơi lưu và chuyển ra nước ngoài:
 
 | Mục đích | Cơ sở (Điều 9 hay Điều 19) | Trường cần |
 |---|---|---|
-| Gợi ý điểm đến khi khách đặt xe | Không chấp nhận triển khai hiện tại vì chưa có đồng ý riêng cho cá nhân hóa; cần xin theo Luật 91/2025/QH15 Điều 9 | `khach_id`; `vi_tri` khi `app_dat_xe` gọi mô hình ở mục 2 |
-| Huấn luyện mô hình từ lịch sử chuyến | Không chấp nhận dùng dữ liệu khách hiện tại để huấn luyện vì chưa có đồng ý riêng cho mục đích này theo Điều 9 | `lich_su_chuyen`; `vi_tri`; bản chép còn có `khach_id` nhưng chưa rõ có cần giữ trường này không |
+| Gợi ý điểm đến khi khách đặt xe | `DONG_Y` - Luật 91/2025/QH15 Điều 9, xin riêng cho cá nhân hóa | `khach_id`; `vi_tri` khi `app_dat_xe` gọi mô hình ở mục 2 |
+| Huấn luyện mô hình từ lịch sử chuyến | `DONG_Y` - Luật 91/2025/QH15 Điều 9, xin riêng cho huấn luyện | `lich_su_chuyen`; `vi_tri`; bản chép còn có `khach_id` nhưng chưa rõ có cần giữ trường này không |
 
-Tôi quyết định chưa dùng dữ liệu cho cả hai việc theo cách đang mô tả. Khách dùng tính năng gợi ý không có nghĩa là họ đồng ý cho lấy lịch sử chuyến đi huấn luyện mô hình. Trong `ban-do-muc-dich.csv`, kho phân tích và tập huấn luyện đều ghi `DONG_Y`, nhưng không có màn hình xin đồng ý hay bản ghi đồng ý đi kèm. Nếu muốn làm tiếp, CaseCo phải xin riêng cho từng mục đích và loại người từ chối khỏi các bản chép sau. Tập huấn luyện còn có `khach_id`; chỉ bỏ tên hoặc thay bằng mã khách chưa đủ để coi là dữ liệu vô danh. Bản sao lưu ở Singapore là để khôi phục hệ thống, không phải căn cứ cho hai mục đích trên.
+Tôi chọn đồng ý làm căn cứ cho cả hai việc, nhưng phải xin bằng **hai ô riêng, để trống mặc định**: (1) dùng mã khách và vị trí lúc đặt xe để gợi ý điểm đến; (2) dùng lịch sử chuyến và vị trí để huấn luyện mô hình. Mỗi ô phải nói rõ dữ liệu dùng, bên nhận, thời gian giữ và cách tắt. Khách không bật ô nào vẫn đặt xe bình thường; không bật ô huấn luyện vẫn có thể bật gợi ý. CaseCo lưu thời điểm, nội dung và phiên bản màn hình mà khách đã chọn, rồi chặn người từ chối hoặc đã rút đồng ý khỏi lần chép dữ liệu tiếp theo. `ban-do-muc-dich.csv` ghi `DONG_Y` là hướng chọn căn cứ, chưa phải bằng chứng khách đã bấm chọn. Tập huấn luyện còn có `khach_id`; chỉ bỏ tên hoặc thay bằng mã khách chưa đủ để coi là dữ liệu vô danh. Bản sao lưu Singapore phục vụ khôi phục hệ thống, không tạo thêm căn cứ cho gợi ý hay huấn luyện. Vì những bước xin đồng ý và kiểm soát dữ liệu này chưa có trong phương án hiện tại, kết luận dừng ở mục 6 vẫn giữ nguyên.
 
 ## 4 · Cần thiết
 
