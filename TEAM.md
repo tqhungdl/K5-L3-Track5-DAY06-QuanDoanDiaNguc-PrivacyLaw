@@ -31,7 +31,7 @@ Bản nháp theo phân công để mỗi thành viên xác nhận đóng góp v�
 ### @chesschillchill
 
 - Việc đã làm: Hoàn thiện bản đồ mục đích và luồng dữ liệu, dùng lineage để đối chiếu các bản sao khi xử lý yêu cầu của chủ thể dữ liệu.
-- Điều học được: Muốn kiểm tra yêu cầu xóa đã được thực hiện đầy đủ, cần truy đến bản sao lưu và tệp do bên nhận giữ, đồng thời ghi rõ dữ liệu nào có căn cứ giữ lại.
+- Điều học được: Hiểu rộng hơn về chính sách bảo vệ dữ liệu người dùng; Hiểu rõ phạm vi, quyền và nghĩa vụ của công ty với dữ liệu cá nhân; Đảm bảo dữ liệu thu thập đúng những gì cần, không quá đà để cho những mục đích khác; Kiểm soát luồng dữ liệu theo quy định của pháp luật Việt Nam.
 
 ### @anhphongtrng
 
