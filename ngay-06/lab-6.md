@@ -12,13 +12,13 @@
 
 | Yêu cầu | Hạn thực hiện máy tính | Tình trạng máy in | Nhóm có đồng ý không |
 |---|---|---|---|
-| Y02 (xóa) | … | … | … |
-| Y05 (phản đối dùng để huấn luyện) | … | … | … |
-| Y06 (rút đồng ý tiếp thị) | … | … | … |
-| Y08 (xóa) | … | … | … |
+| Y02 (xóa) | 05/12 (30 ngày vì có bên xử lý, bên thứ ba cùng làm) | phản hồi trễ 3 ngày (hạn 09/11, phản hồi 12/11); xong 04/12 trong hạn; giữ `he_thong_ke_toan` | Đồng ý. Nhưng "xong" chỉ đúng nếu đã xóa cả `sao_luu` (Singapore), `danh_sach_quang_cao` (nền tảng quảng cáo) và bản `file_excel_doi_tac` đã gửi bảo hiểm; hồ sơ chưa có bằng chứng |
+| Y05 (phản đối dùng để huấn luyện) | 12/12 (15 ngày) | phản hồi trễ 1 ngày (hạn 01/12, phản hồi 02/12); chưa xong, còn 4 ngày | Đồng ý. Chỉ `tap_huan_luyen_goi_y` có mục đích HUAN_LUYEN; phải loại khách khỏi tập và khỏi lần chép quý sau từ `kho_phan_tich` |
+| Y06 (rút đồng ý tiếp thị) | 23/12 (20 ngày vì `cong_cu_sms` là bên xử lý) | chưa phản hồi, đã trễ (hạn 07/12); chưa xong, còn 15 ngày | Đồng ý. Phải phản hồi ngay và báo nhà mạng gỡ số khỏi danh sách SMS, gỡ khỏi `danh_sach_quang_cao` |
+| Y08 (xóa) | 30/12 (30 ngày) | chưa xong, còn 22 ngày; giữ `he_thong_ke_toan` | Đồng ý. Lần này phải xử lý luôn `file_excel_doi_tac` (đã có trong bản đồ) |
 
-- Bản sao mà lineage cho thấy nhưng bản đồ ban đầu không có: …
-- Khách Y02 đòi xóa, hệ thống nào phải giữ lại và vì sao: …
+- Bản sao mà lineage cho thấy nhưng bản đồ ban đầu không có: `file_excel_doi_tac`. Một nhân viên xuất Excel từ `kho_phan_tich` gửi đối tác bảo hiểm (9/2026), không có mục đích hay cơ sở pháp lý (ghi `KHAC`, `KHONG_CO`). Nó nằm ngoài CaseCo nên máy coi là bên ngoài, hạn xóa thành 30 ngày. Cần thu hồi hoặc yêu cầu đối tác xóa và xác nhận bằng văn bản.
+- Khách Y02 đòi xóa, hệ thống nào phải giữ lại và vì sao: `he_thong_ke_toan` (hóa đơn điện tử, chứng từ thanh toán), giữ theo Luật Kế toán 88/2015/QH13, Điều 41 (Luật 91/2025, Điều 19 khoản 1 điểm đ). Chỉ giữ phần chứng từ, chặn dùng cho mọi mục đích khác. 9 nơi còn lại phải xóa, kể cả bản sao lưu ở Singapore.
 
 ## Chu trình 3 · k-ẩn danh
 

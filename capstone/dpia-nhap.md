@@ -12,7 +12,18 @@
 
 | Từ | Tới | Trường | Việt Nam hay nước ngoài | Bên nhận |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| `app_dat_xe` | `kho_phan_tich` | `khach_id`; `lich_su_chuyen`; `vi_tri` (ETL mỗi đêm) | Việt Nam | CaseCo |
+| `kho_phan_tich` | `tap_huan_luyen_goi_y` | `khach_id`; `lich_su_chuyen`; `vi_tri` (ảnh chụp dữ liệu mỗi quý) | Việt Nam | CaseCo |
+| `tap_huan_luyen_goi_y` | mô hình gợi ý điểm đến | `lich_su_chuyen`; `vi_tri` (huấn luyện) | Việt Nam | CaseCo |
+| `app_dat_xe` | mô hình gợi ý điểm đến | `khach_id`; `vi_tri` (gọi lúc khách đặt xe) | Việt Nam | CaseCo |
+| `app_dat_xe` | `sao_luu` | `ho_ten`; `so_dien_thoai`; `email`; `lich_su_chuyen`; `vi_tri` (sao lưu hằng tuần) | **Nước ngoài** (đám mây vùng Singapore) | Bên xử lý |
+
+Nơi lưu và chuyển ra nước ngoài:
+
+- Dữ liệu nguồn của tính năng có **3 bản**: `app_dat_xe`, `kho_phan_tich` và `tap_huan_luyen_goi_y` (theo `du-lieu/lineage.csv`). Yêu cầu xóa hay phản đối huấn luyện (ví dụ Y05) phải chạm đủ cả ba và chặn lần chép quý sau.
+- Tập huấn luyện và mô hình đặt tại Việt Nam. Tuy vậy, `lich_su_chuyen` và `vi_tri` vẫn ra nước ngoài qua bản sao lưu hằng tuần ở Singapore do bên xử lý vận hành. Trước khi chuyển phải có hồ sơ đánh giá tác động chuyển dữ liệu ra nước ngoài (Luật 91/2025, Điều 20; Nghị định 356/2025, Điều 18) và hợp đồng xử lý dữ liệu với nhà cung cấp đám mây.
+- `kho_phan_tich` còn chảy sang `danh_sach_quang_cao` (nước ngoài, bên thứ ba) và `file_excel_doi_tac` (đối tác bảo hiểm). Hai luồng này **không** thuộc tính năng gợi ý, nhưng dùng chung kho, nên phải tách quyền truy cập để dữ liệu huấn luyện không đi theo.
+- Câu hỏi cho Pháp chế: bản sao lưu ở Singapore đã có hồ sơ chuyển ra nước ngoài chưa? Nếu chưa, có phải nộp trong 60 ngày kể từ lần chuyển đầu tiên không?
 
 ## 3 · Mục đích và cơ sở pháp lý
 

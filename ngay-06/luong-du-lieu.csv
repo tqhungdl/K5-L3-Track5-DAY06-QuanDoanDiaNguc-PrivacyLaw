@@ -1,2 +1,11 @@
 buoc,tu,den,truong,vi_tri_den,ben_nhan,ghi_chu
-A1,app_tai_xe,kho_tai_xe,thoi_diem_quet,VN,CASECO,"Ví dụ: sửa, thêm trường, rồi viết tiếp các mũi tên còn lại"
+A1,app_tai_xe,facecheck_sg,tai_xe_id;anh_khuon_mat;anh_cccd,NUOC_NGOAI,BEN_XU_LY,"FaceCheck Pte. Ltd., máy chủ Singapore; điều khoản cho phép lưu ảnh tối đa 90 ngày và dùng ảnh 'đã ẩn danh hóa' để cải thiện mô hình (mục đích riêng của nhà cung cấp, xem P6)"
+A2,facecheck_sg,app_tai_xe,vector_khuon_mat;ket_qua_khop,VN,CASECO,"FaceCheck trả vector và kết quả khớp về app"
+A3,app_tai_xe,kho_tai_xe,tai_xe_id;anh_khuon_mat;vector_khuon_mat;ket_qua_khop;thoi_diem_quet,VN,CASECO,"Kho tài xế tại TP.HCM; ảnh hiện chưa có thời hạn lưu"
+A4,kho_tai_xe,he_thong_khoa_tai_khoan,tai_xe_id;ket_qua_khop;thoi_diem_quet,VN,CASECO,"Không khớp 2 lần liên tiếp thì tự động tạm khóa tài khoản (quyết định tự động, xem P2)"
+B1,app_tai_xe,kho_tai_xe,tai_xe_id;toa_do_gps;toc_do;gia_toc,VN,CASECO,"GPS và tốc độ mỗi giây, gia tốc 50 lần/giây, đẩy mỗi 5 phút, kể cả khi không chở khách; chưa có thời hạn lưu"
+B2,kho_tai_xe,mo_hinh_safescore,tai_xe_id;toa_do_gps;toc_do;gia_toc,VN,CASECO,"Mô hình tính diem_an_toan hằng tuần"
+B3,mo_hinh_safescore,he_thong_xep_chuyen,tai_xe_id;diem_an_toan;muc_uu_tien,VN,CASECO,"Điểm thấp thì nhận ít cuốc hơn: ảnh hưởng thu nhập (quyết định tự động, xem P4)"
+B4,mo_hinh_safescore,bo_phan_thuong_ky_luat,tai_xe_id;diem_an_toan,VN,CASECO,"Xét thưởng tháng và kỷ luật (xem P5)"
+C1,kho_tai_xe,sao_luu_sg,tai_xe_id;anh_khuon_mat;vector_khuon_mat;anh_cccd;ket_qua_khop;thoi_diem_quet;toa_do_gps;toc_do;gia_toc;diem_an_toan,NUOC_NGOAI,BEN_XU_LY,"Sao lưu hằng đêm sang đám mây vùng Singapore; anh_cccd giả định có trong kho (đặc tả nói 'đã lưu từ lúc tuyển'), cần xác minh với hạ tầng"
+C2,app_tai_xe,sdk_phan_tich,danh_ba_dien_thoai;danh_sach_ung_dung,NUOC_NGOAI,BEN_THU_BA,"SDK bên thứ ba bật mặc định; chưa rõ máy chủ ở đâu nên coi là nước ngoài; danh bạ chứa dữ liệu người thứ ba (xem P7)"
