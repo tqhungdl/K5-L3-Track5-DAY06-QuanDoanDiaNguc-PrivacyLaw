@@ -1,9 +1,9 @@
 ma,hoat_dong,ket_luan,co_so,nguyen_tac,ly_do
-H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",,,,
-H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô “nhận tiếp thị”,,,,
-H3,"Đọc danh bạ của khách để gợi ý “mời bạn bè”, ô cho phép bật sẵn",,,,
-H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,,,,
-H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,,,,
-H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, “phòng khi cần”",,,,
-H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",,,,
-H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,,,,
+H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",DUOC,THOA_THUAN,DUNG_MUC_DICH;TOI_THIEU,"Vị trí đón trả cần cho thỏa thuận đặt xe và tính cước theo Điều 19 khoản 1 điểm d; chỉ lấy dữ liệu cần cho chuyến."
+H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô “nhận tiếp thị”,KHONG,DONG_Y,DUNG_MUC_DICH,"Tiếp thị là mục đích riêng nhưng khách chưa bật ô nhận tiếp thị; phải có đồng ý hợp lệ theo Điều 9 trước khi gửi."
+H3,"Đọc danh bạ của khách để gợi ý “mời bạn bè”, ô cho phép bật sẵn",KHONG,DONG_Y,TOI_THIEU;DUNG_MUC_DICH,"Ô bật sẵn không chứng minh khách đã đồng ý rõ ràng theo Điều 9; đọc cả danh bạ còn liên quan dữ liệu người thứ ba."
+H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,DUOC,CO_QUAN_NHA_NUOC,DUNG_MUC_DICH;TOI_THIEU;TRACH_NHIEM,"Chỉ cung cấp dữ liệu thuộc phạm vi văn bản sau khi xác minh thẩm quyền và căn cứ của yêu cầu phục vụ hoạt động cơ quan nhà nước theo Điều 19 khoản 1 điểm c."
+H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,KHONG,KHONG_CO,DUNG_MUC_DICH;TRACH_NHIEM,"Mục đích định giá bảo hiểm không nằm trong thỏa thuận đặt xe và tình huống không nêu đồng ý riêng hay ngoại lệ; Luật 91 Điều 7 còn cấm mua bán dữ liệu cá nhân trừ khi luật khác cho phép."
+H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, “phòng khi cần”",KHONG,KHONG_CO,LUU_CO_THOI_HAN;TOI_THIEU,"Việc giữ ảnh vô thời hạn sau khi tài xế nghỉ không có mục đích cụ thể hoặc thời hạn cần thiết được chứng minh."
+H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",DUOC,THOA_THUAN,TOI_THIEU;DUNG_MUC_DICH,"Việc xử lý dữ liệu nguồn để điều phối xe gắn với thỏa thuận dịch vụ theo Điều 19 khoản 1 điểm d; chỉ coi bảng gộp là ngoài phạm vi dữ liệu cá nhân nếu không thể nhận dạng lại."
+H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,DUOC,BAO_VE_TINH_MANG,TOI_THIEU;DUNG_MUC_DICH,"Trong tình huống SOS cấp bách nhằm bảo vệ an toàn khách có thể áp dụng Điều 19 khoản 1 điểm a; chỉ gửi vị trí chuyến cho người nhận cần thiết."

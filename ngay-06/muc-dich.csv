@@ -1,2 +1,8 @@
 ma,muc_dich,co_so,truong_can,can_cu,ghi_chu
-P1,Chống cho mượn tài khoản tài xế,,,,
+P1,Chống cho mượn tài khoản tài xế,THOA_THUAN,anh_khuon_mat;anh_cccd;vector_khuon_mat;ket_qua_khop;thoi_diem_quet,"Luật 91/2025/QH15 Điều 19 khoản 1 điểm d","Chỉ là căn cứ dự kiến nếu thỏa thuận tài xế bao gồm xác thực và chứng minh quét sinh trắc mỗi ca là cần thiết; hỏi Pháp chế."
+P2,Tạm khóa tài khoản khi đối chiếu khuôn mặt không khớp,THOA_THUAN,tai_xe_id;ket_qua_khop;thoi_diem_quet,"Luật 91/2025/QH15 Điều 19 khoản 1 điểm d","Phải chứng minh quyết định tự động này thuộc thỏa thuận và có quy trình tài xế yêu cầu người xem lại."
+P3,Tính điểm an toàn lái xe hằng tuần,KHONG_CO,toa_do_gps;toc_do;gia_toc;diem_an_toan,"Luật 91/2025/QH15 Điều 9 và Điều 19","Chưa thấy mục đích chấm điểm được thỏa thuận riêng; thu GPS khi không chở khách và gia tốc 50 lần mỗi giây cần chứng minh tính cần thiết."
+P4,Dùng điểm an toàn để ưu tiên xếp chuyến,KHONG_CO,diem_an_toan;muc_uu_tien;tai_xe_id,"Luật 91/2025/QH15 Điều 9 và Điều 19","Ảnh hưởng số cuốc và thu nhập; chưa có bằng chứng căn cứ xử lý riêng hoặc cơ chế giải thích và khiếu nại."
+P5,Dùng điểm an toàn để xét thưởng và kỷ luật,KHONG_CO,diem_an_toan;tai_xe_id,"Luật 91/2025/QH15 Điều 9 và Điều 19","Đây là mục đích nhân sự riêng được đặc tả nêu nhưng chưa chứng minh nằm trong thỏa thuận ban đầu hoặc có đồng ý hợp lệ."
+P6,Nhà cung cấp dùng ảnh để cải thiện mô hình,KHONG_CO,anh_khuon_mat,"Luật 91/2025/QH15 Điều 9 và Điều 19","Điều khoản nhà cung cấp nêu mục đích mới; cần chứng minh ảnh đã khử nhận dạng thực sự trước khi dùng và có căn cứ cho bước xử lý trước đó."
+P7,SDK phân tích bên thứ ba thu dữ liệu trên máy tài xế,KHONG_CO,danh_ba_dien_thoai;danh_sach_ung_dung,"Luật 91/2025/QH15 Điều 9 và Điều 19","Cấu hình mặc định đang thu hai trường nhưng đặc tả không nêu mục đích cụ thể hay căn cứ; yêu cầu tắt thu thập và hỏi Pháp chế."

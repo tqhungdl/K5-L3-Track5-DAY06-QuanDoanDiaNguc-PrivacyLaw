@@ -18,7 +18,10 @@
 
 | Mục đích | Cơ sở (Điều 9 hay Điều 19) | Trường cần |
 |---|---|---|
-| … | … | … |
+| Gợi ý điểm đến cho khách dựa trên các chuyến trước | Chưa có căn cứ được chứng minh trong hồ sơ; cần sự đồng ý riêng cho cá nhân hóa theo Luật 91/2025/QH15 Điều 9 trước khi triển khai | `khach_id`; `lich_su_chuyen`; chỉ dùng `vi_tri` nếu chứng minh cần cho gợi ý ngay tại thời điểm đặt xe |
+| Huấn luyện và cập nhật mô hình gợi ý điểm đến từ tập dữ liệu đã chép | Chưa có căn cứ được chứng minh trong hồ sơ; cần đánh giá mục đích huấn luyện riêng và xin đồng ý riêng theo Điều 9 nếu vẫn xử lý dữ liệu cá nhân | `lich_su_chuyen`; `vi_tri` ở mức tối thiểu sau khi giảm khả năng nhận dạng; không mặc định cần `khach_id` |
+
+`du-lieu/he-thong.csv` ghi nhận `tap_huan_luyen_goi_y` chứa `khach_id`, `lich_su_chuyen`, `vi_tri`; `du-lieu/lineage.csv` cho thấy bản chép từ `kho_phan_tich` mỗi quý. Nhóm cần xác minh thông báo và bằng chứng đồng ý riêng cho gợi ý và huấn luyện, đồng thời đối chiếu lại các trường với luồng do Bạn 2 lập. Nếu dữ liệu được khử nhận dạng thực sự trước khi huấn luyện, cần chứng minh không thể nhận dạng lại thay vì chỉ bỏ tên hoặc dùng mã khách.
 
 ## 4 · Cần thiết
 
