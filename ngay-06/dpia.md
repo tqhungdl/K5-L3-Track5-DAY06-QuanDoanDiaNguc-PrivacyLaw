@@ -1,4 +1,4 @@
-# DPIA · FaceCheck và SafeScore · Nhóm …
+# DPIA · FaceCheck và SafeScore · Nhóm Quân Đoàn Địa Ngục
 
 > Mẫu cho Lab 6. Thay mọi "…" bằng nội dung thật. Các bảng chi tiết nằm trong `luong-du-lieu.csv`, `muc-dich.csv`, `rui-ro.csv`;
 > ở đây chỉ viết phần máy không tính được. Chạy `python3 scripts/kiem_dpia.py` để soát.
@@ -10,42 +10,44 @@
 
 ## 1 · Mô tả
 
-- Tính năng làm gì, cho ai, từ khi nào: …
-- Bên kiểm soát dữ liệu: … · Bên xử lý (nhà cung cấp): …
-- Số tài xế bị ảnh hưởng (ước lượng): …
+- FaceCheck đối chiếu khuôn mặt tài xế khi bật nhận chuyến và có thể khóa tài khoản khi không khớp liên tiếp. SafeScore tính điểm lái xe hằng tuần để xếp chuyến, xét thưởng và kỷ luật. Đây là đánh giá trước triển khai. Đặc tả chưa có ngày bắt đầu.
+- CaseCo quyết định mục đích và phương tiện xử lý. FaceCheck Pte. Ltd. xử lý đối chiếu theo chỉ dẫn của CaseCo. Nhà cung cấp sao lưu tại Singapore được ghi là bên xử lý, chưa có tên trong đặc tả. SDK phân tích là bên thứ ba trong bản đồ luồng, chưa xác định danh tính và nơi xử lý.
+- Phạm vi ảnh hưởng là tài xế dùng app nhận chuyến. Chưa có số lượng tài xế hoạt động để ước tính quy mô. 41 vụ cho mượn tài khoản và 3 khiếu nại là số sự kiện, không phải tổng số tài xế. Không triển khai đại trà theo quyết định tại mục 6.
 
 ## 2 · Mục đích, loại dữ liệu và luồng
 
 - Bảng mục đích ở `muc-dich.csv`, luồng ở `luong-du-lieu.csv`, sơ đồ máy sinh ở `ket-qua/dpia-tom-tat.md`.
-- Dữ liệu cá nhân nhạy cảm trong luồng (chép dòng máy in) và vì sao mỗi loại là nhạy cảm: …
+- Dữ liệu nhạy cảm theo danh mục lab gồm `anh_cccd` vì chứa thông tin giấy tờ định danh, `anh_khuon_mat` và `vector_khuon_mat` vì dùng để đối chiếu sinh trắc, `toa_do_gps` vì phản ánh vị trí cá nhân, và `danh_sach_ung_dung` vì có thể tiết lộ hoạt động và thói quen sử dụng dịch vụ. [Nghị định 356/2025/NĐ-CP, Điều 4](https://chinhphu.vn/?classid=1&docid=216387&orggroupid=2&pageid=27160)
 
 ## 3 · Cần thiết và cân xứng
 
-- Quét mặt mỗi ca có cần không, hay mỗi tuần, hay chỉ khi có dấu hiệu bất thường? Vì sao: …
-- Có cần gửi `anh_cccd` sang nhà cung cấp không, hay chỉ lần đầu: …
-- GPS mỗi giây kể cả lúc không chở khách có cần không: …
-- Những trường máy báo "thu thừa", nhóm xử lý thế nào: …
-- Điều khoản "nhà cung cấp dùng ảnh để cải thiện mô hình": chấp nhận, đàm phán lại hay từ chối: …
+- **Tần suất quét mặt.** 41 vụ cho mượn tài khoản cho thấy vấn đề cần xử lý, nhưng đặc tả chưa có số liệu chứng minh quét đầu mỗi ca hiệu quả hơn xác minh theo dấu hiệu bất thường. Ưu tiên xác minh khi đổi thiết bị hoặc có dấu hiệu chiếm dụng tài khoản, với phương án xác minh thủ công khi đối chiếu thất bại. Trước khi tăng tần suất, đo số vụ phát hiện được, tỷ lệ từ chối nhầm và số tài xế bị gián đoạn nhận chuyến.
+- **Ảnh căn cước.** Ưu tiên kiểm tra căn cước trong quy trình tuyển và dùng mẫu tham chiếu đã xác minh cho các lần đối chiếu tiếp theo. Nếu phải gửi ảnh căn cước để tạo mẫu lần đầu, CaseCo cần chứng minh nhu cầu, giới hạn phần thông tin được gửi, chọn căn cứ phù hợp và yêu cầu FaceCheck xóa bản sao theo hợp đồng. Tránh gửi lại ảnh căn cước mỗi ca.
+- **GPS, tốc độ và gia tốc.** Chưa có bằng chứng cần ghi GPS và tốc độ mỗi giây hoặc gia tốc 50 lần/giây trong toàn bộ thời gian app mở. Trước hết giới hạn thu trong chuyến đang thực hiện. Thử phát hiện phanh gấp, tăng tốc gấp và quá tốc độ trên thiết bị, rồi chỉ gửi sự kiện và số liệu cần để tính, giải thích hoặc kiểm tra điểm. Chỉ tăng tần suất hay mở rộng thời gian thu khi có kết quả kiểm thử chứng minh lợi ích và đánh giá lại mục đích, căn cứ.
+- **Trường thu thừa.** Script hiện in “không có” vì mỗi trường trong luồng và cấu hình thu thập đều xuất hiện ở ít nhất một cột `truong_can`. P7 liệt kê danh bạ và danh sách ứng dụng nhưng bảng mục đích vẫn ghi `KHONG_CO` và chưa giải thích nhu cầu. Tắt hai quyền thu này, kiểm tra dữ liệu đã gửi và yêu cầu bên nhận xác nhận việc ngừng thu và xử lý bản sao theo căn cứ áp dụng. Với ảnh căn cước, GPS và gia tốc, rà lại trường, tần suất và phạm vi thu sau khi đánh giá các phương án trên.
+- **Tái sử dụng ảnh.** Đàm phán bỏ điều khoản dùng ảnh để cải thiện mô hình khỏi hợp đồng cho tính năng này. Giới hạn FaceCheck ở việc đối chiếu theo chỉ dẫn của CaseCo và yêu cầu bằng chứng xóa. Nếu nhà cung cấp muốn đề xuất một mục đích riêng, đánh giá riêng cả căn cứ xử lý trước khi khử nhận dạng lẫn bằng chứng dữ liệu sau đó không còn giúp xác định tài xế. Chưa chấp thuận mục đích riêng theo điều khoản hiện tại. [Luật 91/2025/QH15, Điều 3, 9, 14 và 19](https://chinhphu.vn/?classid=1&docid=214590&pageid=27160)
 
 ## 4 · Chuyển ra nước ngoài
 
-- Các chặng ra nước ngoài nhóm tìm được: …
-- Hồ sơ cần lập, gửi ai, hạn bao lâu: …
+- **A1 · App tài xế → FaceCheck tại Singapore.** CSV ghi mã tài xế, ảnh khuôn mặt và ảnh căn cước. Xác minh API có thực sự cần mã tài xế và dữ liệu nào được giữ sau khi trả kết quả. FaceCheck là bên xử lý khi đối chiếu theo hợp đồng với CaseCo.
+- **C1 · Kho tài xế tại TP.HCM → Sao lưu đám mây vùng Singapore.** Đặc tả xác nhận sao lưu hằng đêm sang Singapore. Bản đồ luồng đưa `anh_cccd` vào theo giả định, nên ảnh căn cước được tính vào phạm vi rủi ro của các bản sao hiện có. **Yêu cầu triển khai:** loại `anh_cccd` khỏi danh sách dữ liệu được phép sao lưu sang Singapore. Dùng danh mục bản sao và một lần khôi phục thử để kiểm tra cấu hình. Nếu phát hiện ảnh căn cước trong bản sao cũ, hạn chế truy cập, xóa hoặc hủy bản sao theo lịch và ghi bằng chứng. Chỉ áp dụng ngoại lệ lưu dữ liệu người lao động trên đám mây nếu có đủ căn cứ về quan hệ lao động và phạm vi dữ liệu theo Điều 20 khoản 6 điểm b. [Luật 91/2025/QH15](https://chinhphu.vn/?classid=1&docid=214590&pageid=27160)
+- **C2 · App tài xế → SDK phân tích.** Đặc tả xác nhận SDK mặc định thu danh bạ và danh sách ứng dụng. **Nơi xử lý và lưu trữ: chưa xác định.** Giữ phân loại `NUOC_NGOAI` trong bản đồ để đánh giá thận trọng, không gán quốc gia cụ thể. **Yêu cầu triển khai:** tắt luồng gửi hai loại dữ liệu này. Kiểm thử để bảo đảm app không gửi chúng khi mở app hoặc chạy nền. Với dữ liệu đã gửi, đối chiếu cấu hình SDK và nhật ký gửi để xác định bên nhận, các bản sao và việc chuyển tiếp, rồi ghi lại kết quả xử lý hoặc bằng chứng xóa.
+- **Hồ sơ và thời hạn.** Với hoạt động thuộc diện đánh giá, CaseCo lập và lưu hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới. Hồ sơ gồm báo cáo **Mẫu 09**, bản sao hợp đồng hoặc văn bản chuyển giao thể hiện trách nhiệm mỗi bên, cùng chính sách và quy trình liên quan. Nộp **01 bản chính** kèm **Mẫu 01a** dành cho tổ chức tới cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (A05) trong **60 ngày kể từ ngày đầu tiên chuyển dữ liệu xuyên biên giới**. Chuẩn bị hồ sơ và điều khoản xử lý trước khi bật luồng. Nếu CaseCo đã có hồ sơ, kiểm tra phạm vi và cập nhật theo quy định khi có thay đổi. [Luật 91/2025/QH15, Điều 20 và 22](https://chinhphu.vn/?classid=1&docid=214590&pageid=27160) · [Nghị định 356/2025/NĐ-CP, Điều 18 và 20](https://chinhphu.vn/?classid=1&docid=216387&orggroupid=2&pageid=27160)
 
 ## 5 · Quyền của tài xế
 
-- Tài xế được biết những gì trước khi bật tính năng: …
-- Tài xế khiếu nại điểm an toàn hoặc khóa tài khoản sai ở đâu, ai xem lại: …
-- Thời hạn lưu ảnh, vector, GPS và việc khi hết hạn: …
-- Tài xế rút đồng ý hoặc phản đối ở đâu, CaseCo phải phản hồi và thực hiện trong bao lâu (Nghị định 356, Điều 5), và việc phải báo tới FaceCheck: …
-- Nếu ảnh, vector hoặc GPS bị lộ: báo tài xế trong bao lâu, báo cơ quan nào theo mẫu nào, lưu hồ sơ vi phạm bao lâu, FaceCheck phải báo CaseCo thế nào (Nghị định 356, Điều 28–29): …
+- **Thông báo trước khi thu.** Hiển thị trong app từng mục đích, loại dữ liệu và dữ liệu nào nhạy cảm, tần suất và thời điểm thu, căn cứ xử lý, bên nhận và quốc gia xử lý, cùng thời hạn lưu. Giải thích khi nào đối chiếu có thể dẫn đến khóa tài khoản, điểm an toàn ảnh hưởng thế nào đến xếp chuyến, thưởng và kỷ luật, và kênh liên hệ để thực hiện quyền. Với mục đích dựa trên đồng ý, xin riêng theo từng mục đích, cho phép từ chối và giải thích hệ quả.
+- **Khiếu nại và xem xét lại.** Đề xuất mục **Trợ giúp → Khiếu nại điểm hoặc khóa tài khoản** trong app và một kênh hỗ trợ có thể truy cập khi tài khoản bị khóa. Cấp mã theo dõi, xác minh danh tính qua kênh an toàn và giải thích lý do quyết định. Trưởng vận hành tài xế chịu trách nhiệm phân công người có thẩm quyền xem lại kết quả đối chiếu hoặc dữ liệu dùng để tính điểm. Nếu phát hiện sai, sửa dữ liệu và kết quả liên quan, khôi phục quyền nhận chuyến hoặc mức ưu tiên phù hợp, rồi thông báo kết quả và lý do bằng văn bản.
+- **Lịch lưu và xóa áp dụng trong phương án Lab 6.** Xóa ảnh quét và vector phát sinh từng lần đối chiếu ở CaseCo và FaceCheck trong vòng **24 giờ kể từ khi thu ảnh hoặc tạo vector**, theo hướng giảm rủi ro R1. Nếu cần giữ một mẫu sinh trắc tham chiếu để xác minh, chỉ giữ trong thời gian còn sử dụng phương thức đó và xóa trong vòng **7 ngày** kể từ khi tài xế ngừng hợp tác hoặc đổi phương thức xác minh. Xóa GPS thô trong vòng **14 ngày kể từ khi thu**. Khoảng này bao phủ một kỳ chấm điểm hằng tuần và thời gian kiểm tra điểm. Sau đó chỉ giữ bằng chứng tối thiểu phục vụ đối soát và khiếu nại theo lịch riêng. Các mốc này là yêu cầu vận hành của phương án. Ghi mốc 24 giờ vào hợp đồng FaceCheck để thay mức tối đa 90 ngày trong đặc tả. Loại ảnh đối chiếu, vector theo từng lần đối chiếu và GPS thô khỏi sao lưu định kỳ. Theo dõi việc xóa ở kho chính, bên xử lý và các bản sao hiện có. Áp lại lệnh xóa trước khi đưa dữ liệu khôi phục vào sử dụng. Nếu có căn cứ giữ lại do nghĩa vụ pháp lý hoặc tranh chấp, giới hạn dữ liệu và quyền truy cập, ghi thời điểm rà lại và lưu bằng chứng khi xóa.
+- **Rút đồng ý, hạn chế hoặc phản đối.** Tiếp nhận qua mục quyền riêng tư trong app hoặc đầu mối bảo vệ dữ liệu của CaseCo. Lưu yêu cầu ở dạng kiểm chứng được, xác minh danh tính và phạm vi. Theo Điều 5 khoản 2, phản hồi trong **2 ngày làm việc** kể từ khi nhận yêu cầu đúng thủ tục. Với yêu cầu thuộc diện phải ngừng xử lý, thực hiện trong **15 ngày**, hoặc **20 ngày** nếu FaceCheck hay bên nhận liên quan phải cùng ngừng xử lý. Gửi chỉ thị có thể kiểm chứng tới FaceCheck ngay khi xác định phạm vi, yêu cầu xác nhận đã ngừng và theo dõi đến lúc hoàn tất. Nếu tiếp tục xử lý theo Điều 19, giải thích căn cứ và phạm vi cho tài xế. Nếu cần gia hạn, thông báo lý do và ghi bằng chứng về sự cần thiết, tối đa một lần và thêm không quá **15 ngày**. [Nghị định 356/2025/NĐ-CP, Điều 5](https://chinhphu.vn/?classid=1&docid=216387&orggroupid=2&pageid=27160)
+- **Sự cố lộ ảnh đối chiếu, vector hoặc GPS.** CaseCo thông báo cho tài xế bị ảnh hưởng trong **72 giờ kể từ khi phát hiện** sự cố liên quan dữ liệu sinh trắc hoặc vị trí. Thông báo nêu thời điểm phát hiện, loại dữ liệu, rủi ro, biện pháp giảm hại, hướng dẫn tài xế và đầu mối hỗ trợ. Báo cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (A05), trực tiếp hoặc qua Cổng thông tin quốc gia, theo **Mẫu 08**. Áp dụng hạn **72 giờ từ khi phát hiện** đối với trường hợp thuộc Điều 23 khoản 1. CaseCo lập biên bản sự cố và lưu hồ sơ **ít nhất 5 năm kể từ ngày khắc phục xong**. FaceCheck phải báo kịp thời cho CaseCo khi phát hiện. Hợp đồng nên quy định báo ngay qua đầu mối trực sự cố, cung cấp thời điểm, dữ liệu và số người có thể bị ảnh hưởng, biện pháp đã thực hiện, bảo toàn bằng chứng và cập nhật khi có thông tin mới. [Luật 91/2025/QH15, Điều 23](https://chinhphu.vn/?classid=1&docid=214590&pageid=27160) · [Nghị định 356/2025/NĐ-CP, Điều 28–29](https://chinhphu.vn/?classid=1&docid=216387&orggroupid=2&pageid=27160)
 
 ## 6 · Kết luận
 
-**Kết luận:** …
+**Kết luận:** DUNG
 
 <!-- Một trong: CHAP_NHAN · CHAP_NHAN_CO_DIEU_KIEN · DUNG -->
 
-- Điều kiện kèm theo (nếu có): …
-- Rủi ro còn lại cao nhất và vì sao chấp nhận được hoặc không: …
-- Người ký (owner nghiệp vụ): … · Nhân sự bảo vệ dữ liệu: … · Ngày: …
+- Giữ FaceCheck và SafeScore ở trạng thái chưa triển khai theo thiết kế hiện tại. P3–P7 chưa có căn cứ được chứng minh cho chấm điểm, xếp chuyến, thưởng và kỷ luật, tái sử dụng ảnh và thu SDK. P1–P2 mới có căn cứ dự kiến. Chỉ mở lại đánh giá khi đã chứng minh căn cứ theo từng mục đích, kiểm thử phương án thu tối thiểu, tắt các mục đích chưa đủ căn cứ, áp dụng quy trình xem xét thủ công, kiểm tra luồng chuyển và thử xóa ở từng nơi lưu.
+- Điểm rủi ro còn lại cao nhất **dự kiến là 3** sau biện pháp trong `rui-ro.csv`. Đây là ước lượng nếu biện pháp vận hành đúng. Các biện pháp chưa được kiểm chứng, nên chưa đủ để cho phép xử lý.
+- Người ký theo phân vai của tình huống lab: **Trưởng vận hành tài xế**. Đầu mối rà soát và tiếp nhận báo cáo: **Nhân sự bảo vệ dữ liệu cá nhân CaseCo**. Ngày chốt phương án lab: **07/12/2026**.

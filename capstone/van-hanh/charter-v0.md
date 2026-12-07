@@ -54,14 +54,10 @@
 
 ## Bảo vệ dữ liệu cá nhân
 
-Điền ở Ngày 6.
-
-> Thay dòng "Điền ở Ngày 6." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Cơ sở pháp lý cho ba hoạt động xử lý chính của CaseCo, theo Luật 91/2025 (Điều 9 hoặc Điều 19): <...>
-> - Cách xin, lưu bằng chứng và cho rút lại sự đồng ý (theo từng mục đích, không mặc định): <...>
-> - Quy trình yêu cầu của chủ thể: kênh nhận, cách xác minh, owner chịu hạn, thời hạn theo Nghị định 356 Điều 5: <link ngay-06/ban-do-muc-dich.csv>
-> - Danh sách các chặng chuyển dữ liệu ra nước ngoài và tình trạng hồ sơ đánh giá: <...>
-> - DPIA đã làm, kết luận, rủi ro còn lại và người ký: <link ngay-06/dpia.md>
-> - Kỹ thuật tăng cường quyền riêng tư cho dữ liệu chia sẻ, công bố (k, l, ngưỡng gộp tối thiểu): <link ngay-06/khai-quat.json>
-> - Nhân sự bảo vệ dữ liệu cá nhân và người nhận báo cáo vi phạm: <...>
+- **Cơ sở pháp lý.** Xử lý vị trí cần thiết để ghép xe và tính cước theo thỏa thuận đặt xe (Luật 91/2025/QH15, Điều 19 khoản 1 điểm d). Tin nhắn tiếp thị cần đồng ý riêng theo Điều 9. Lưu chứng từ kế toán theo nghĩa vụ luật định (Điều 19 khoản 1 điểm đ và Luật Kế toán, Điều 41). [Bảng cơ sở pháp lý](../../ngay-06/co-so-phap-ly.csv)
+- **Quản lý đồng ý.** Xin riêng theo mục đích bằng lựa chọn chủ động, mặc định tắt. Lưu nội dung, phiên bản thông báo, thời điểm và hành động xác nhận. Cho phép rút trong phần Quyền riêng tư, lưu sự kiện rút và đồng bộ danh sách ngừng xử lý tới bên nhận. [Đánh giá màn hình đồng ý](../../ngay-06/dong-y.csv)
+- **Yêu cầu của chủ thể.** Tiếp nhận trong app hoặc qua đầu mối bảo vệ dữ liệu. Xác minh bằng tài khoản đã đăng nhập hoặc kênh tương đương. Trưởng chăm sóc khách hàng theo dõi hạn của yêu cầu khách hàng. Trưởng vận hành tài xế theo dõi yêu cầu tài xế. Phản hồi trong 2 ngày làm việc. Với yêu cầu hợp lệ, theo dõi các mốc Điều 5 của Nghị định 356: 15 ngày cho rút đồng ý, hạn chế hoặc phản đối, 10 ngày cho xem, sửa hoặc cung cấp, 20 ngày cho xóa. Khi bên xử lý hoặc bên thứ ba phải tham gia theo từng trường hợp quy định, dùng mốc tương ứng 20, 15 hoặc 30 ngày. Dùng bản đồ và lineage để truy vết bên nhận, bản sao và căn cứ giữ lại. [Bản đồ mục đích](../../ngay-06/ban-do-muc-dich.csv) · [DPIA Lab 6](../../ngay-06/dpia.md)
+- **Chuyển dữ liệu ra nước ngoài.** Luồng tài xế có FaceCheck và sao lưu kho tài xế tại Singapore, cùng SDK chưa rõ nơi xử lý được đánh dấu để rà soát. Luồng khách hàng có sao lưu app tại Singapore và tệp đối tượng quảng cáo gửi đến nền tảng nước ngoài theo bản đồ hệ thống. Repo chưa có bằng chứng nộp hồ sơ đánh giá tác động cho các chặng này. Lập hoặc cập nhật hồ sơ phù hợp với các chặng đã xác minh. [Luồng dữ liệu tài xế](../../ngay-06/luong-du-lieu.csv) · [DPIA capstone](../dpia-nhap.md)
+- **DPIA và người ký.** Phương án hiện tại của FaceCheck/SafeScore dừng, điểm rủi ro sau biện pháp dự kiến cao nhất là 3, người ký theo phân vai lab là Trưởng vận hành tài xế. Capstone dừng phương án dùng lịch sử chuyến có thể nhận dạng theo thiết kế hiện tại, điểm sau biện pháp dự kiến cao nhất là 3, người ký theo phân vai lab là Trưởng sản phẩm gợi ý điểm đến. [DPIA Lab 6](../../ngay-06/dpia.md) · [DPIA capstone](../dpia-nhap.md)
+- **Dữ liệu chia sẻ, công bố.** Bài lab gộp tuổi theo khoảng 10 năm và đạt k = 3, l = 1. Mức 3 là ngưỡng gộp tối thiểu của bài. Với bảng có giá trị nhạy cảm, phương án công bố cần ít nhất hai giá trị nhạy cảm khác nhau trong từng nhóm và kiểm tra thêm khả năng suy luận hoặc liên kết. Gộp thêm hoặc loại nhóm không đạt trước khi chia sẻ. [Cấu hình ẩn danh](../../ngay-06/khai-quat.json)
+- **Đầu mối bảo vệ dữ liệu.** Trong tình huống lab, Nhân sự bảo vệ dữ liệu cá nhân CaseCo tiếp nhận yêu cầu và báo cáo vi phạm từ vận hành, an toàn thông tin và nhà cung cấp. Đầu mối này điều phối biên bản, thông báo người bị ảnh hưởng và gửi Mẫu 08 tới cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an khi áp dụng. [Quy trình xử lý sự cố](../../ngay-06/dpia.md#5--quyền-của-tài-xế)
