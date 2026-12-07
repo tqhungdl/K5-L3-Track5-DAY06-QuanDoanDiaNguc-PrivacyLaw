@@ -37,7 +37,7 @@ Tôi chọn đồng ý làm căn cứ cho cả hai việc, nhưng phải xin b�
 ## 4 · Cần thiết
 
 - **Gợi ý lúc đặt xe.** Chỉ dùng mã khách để tra các điểm đến gần đây của chính khách khi họ bật cá nhân hóa. Dùng vị trí gần đúng hoặc điểm đón do khách nhập nếu cần xếp hạng theo khu vực. Chỉ bật vị trí chính xác khi thử nghiệm chứng minh vị trí gần đúng làm sai lệch kết quả đáng kể. Họ tên, số điện thoại và email trong bản sao vận hành không cần cho gợi ý.
-- **Huấn luyện.** Ngừng chép `khach_id` vào tập huấn luyện nếu không chứng minh được nhu cầu. Tách các trường định danh trước khi tạo tập. Thử thống kê đếm điểm đến theo vùng và khung giờ thay cho GPS chính xác, hành trình đầy đủ hoặc chuỗi chuyến của từng khách. Chặn công bố nhóm nhỏ. Đánh giá khả năng liên kết hoặc suy ra địa điểm nhạy cảm từ các tổ hợp vùng, giờ và điểm đến trước khi dùng tập gộp. Bỏ mã khách vẫn có thể để lộ các chuyến hiếm.
+- **Huấn luyện.** Xác định căn cứ cho bước tạo tập từ lịch sử chuyến khi dữ liệu còn có thể nhận dạng. Nếu dựa trên đồng ý, lưu bằng chứng đồng ý riêng cho huấn luyện và bảo đảm từ chối vẫn đặt được xe. Ngừng chép `khach_id` vào tập huấn luyện nếu không chứng minh được nhu cầu. Tách các trường định danh trước khi tạo tập. Thử thống kê đếm điểm đến theo vùng và khung giờ thay cho GPS chính xác, hành trình đầy đủ hoặc chuỗi chuyến của từng khách. Chặn công bố nhóm nhỏ. Đánh giá khả năng liên kết hoặc suy ra địa điểm nhạy cảm từ các tổ hợp vùng, giờ và điểm đến trước khi dùng tập gộp. Bỏ mã khách vẫn có thể để lộ các chuyến hiếm.
 - **Phương án ít xâm phạm hơn.** Thử gợi ý theo các điểm phổ biến trong vùng khách chọn, hoặc lưu một số điểm gần đây trên thiết bị cho khách muốn cá nhân hóa. Đo tỷ lệ khách chọn gợi ý và chất lượng theo vùng trước khi thu thêm dữ liệu. Nếu phải dùng lịch sử cá nhân, tách lựa chọn cá nhân hóa khỏi lựa chọn huấn luyện và chỉ đưa trường cần vào từng luồng.
 - **Phản đối huấn luyện và các bản sao.** Áp danh sách ngừng dùng ở bước tạo tập, xử lý ảnh chụp hiện có và kiểm tra lần tạo tập kế tiếp. Truy nguyên phiên bản mô hình đã dùng ảnh chụp bị ảnh hưởng để đánh giá cần ngừng dùng hoặc huấn luyện lại. Bản sao lưu vận hành phải tuân theo mục đích và lịch lưu riêng. Khi khôi phục, áp lại danh sách ngừng dùng trước khi tạo tập mới.
 
@@ -50,6 +50,8 @@ Tôi chọn đồng ý làm căn cứ cho cả hai việc, nhưng phải xin b�
 | Dữ liệu dùng chung kho bị đưa sang tiếp thị hoặc gửi đối tác | 2 | 3 | Tách quyền, giới hạn truy cập theo mục đích và kiểm tra nhật ký xuất dữ liệu | Trưởng sản phẩm gợi ý điểm đến | 3 |
 | Lộ lịch sử chuyến ở bản sao lưu Singapore | 2 | 3 | Xác nhận phạm vi sao lưu, kiểm soát quyền truy cập, thời hạn giữ và kiểm thử xóa | Trưởng vận hành dịch vụ đặt xe | 3 |
 | Cá nhân hóa làm lộ điểm đến trước đây trên thiết bị dùng chung | 2 | 2 | Cho tắt, ẩn gợi ý trước xác thực và xóa lịch sử gần đây trên thiết bị | Trưởng sản phẩm gợi ý điểm đến | 2 |
+
+Điểm sau trong bảng là ước lượng có điều kiện. Trước khi đánh giá lại, đầu mối phụ trách cần ghi kết quả kiểm thử khả năng liên kết các chuyến hiếm, việc loại dữ liệu đã phản đối khỏi tập sau khi khôi phục và phạm vi dữ liệu trong bản sao lưu Singapore.
 
 ## 6 · Kết luận
 

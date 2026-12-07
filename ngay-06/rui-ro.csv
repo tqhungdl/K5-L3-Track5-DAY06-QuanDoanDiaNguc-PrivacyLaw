@@ -3,6 +3,6 @@ R1,Ảnh khuôn mặt bị lộ từ nhà cung cấp,LO_LOT,2,3,Hợp đồng x�
 R2,FaceCheck tái sử dụng ảnh tài xế cho mục đích huấn luyện riêng,SAI_MUC_DICH,2,3,Bỏ quyền tái sử dụng trong hợp đồng; kiểm tra nhật ký xử lý và bằng chứng xóa,Trưởng vận hành tài xế,1,3
 R3,Tài xế mất thu nhập do khóa nhầm hoặc bị hạ ưu tiên xếp chuyến,QUYET_DINH_TU_DONG,3,3,Tạm dừng quyết định bất lợi tự động; cho phép xác minh thủ công và sửa kết quả sau khiếu nại,Trưởng vận hành tài xế,1,3
 R4,Bản sao tại Singapore chứa ảnh căn cước hoặc GPS ngoài phạm vi đã đánh giá,CHUYEN_NUOC_NGOAI,2,3,Giới hạn trường sao lưu; kiểm thử khôi phục; đối chiếu nhà cung cấp và hồ sơ trước khi bật luồng,Trưởng vận hành tài xế,1,3
-R5,SDK lấy danh bạ của tài xế và dữ liệu người khác khi mở app,THU_THUA,3,3,Tắt quyền và luồng gửi SDK; kiểm tra lưu lượng và xử lý các bản sao đã gửi,Trưởng sản phẩm ứng dụng tài xế,1,3
+R5,SDK thu danh bạ và danh sách ứng dụng làm lộ liên hệ và thói quen sử dụng thiết bị,THU_THUA,3,3,Tắt quyền và luồng gửi SDK; kiểm tra lưu lượng và xử lý các bản sao đã gửi,Trưởng sản phẩm ứng dụng tài xế,1,3
 R6,Ảnh đối chiếu và hành trình còn truy cập được sau khi hết mục đích,LUU_QUA_HAN,3,3,Áp thời hạn xóa tự động; chặn khôi phục dữ liệu đã xóa; lấy bằng chứng xóa ở từng bên,Trưởng vận hành tài xế,1,3
 R7,Tài xế chậm phát hiện việc chấm điểm hoặc khó yêu cầu xem lại,KHONG_MINH_BACH,2,2,Thông báo trước khi thu; cho tra lý do và gửi khiếu nại ngay cả khi bị khóa,Trưởng vận hành tài xế,1,2

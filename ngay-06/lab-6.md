@@ -28,7 +28,7 @@
 ## Lab 6 · DPIA
 
 - Máy in **3 chặng** được gắn nhãn ra nước ngoài (2 đã xác định đi Singapore và 1 chặng SDK chưa biết nơi xử lý), **0 trường** nằm ngoài hợp các trường đã khai báo ở bảng mục đích. Việc xuất hiện trong cột trường cần chưa chứng minh tính cần thiết. Hai trường SDK được yêu cầu tắt trong phương án.
-- Rủi ro còn lại cao nhất dự kiến sau biện pháp là **3**. Kết luận DPIA **DUNG** vì còn mục đích chưa chứng minh căn cứ và biện pháp chưa được kiểm chứng.
+- Bảng rủi ro có **7 dòng**. Điểm cao nhất trước biện pháp là **9**. Điểm sau biện pháp cao nhất dự kiến là **3** nếu các biện pháp được triển khai và kiểm chứng. P6 chỉ có phương án đồng ý riêng dự kiến. Biện pháp hiện tại trong R2 là bỏ quyền tái sử dụng ảnh khỏi hợp đồng. Kết luận DPIA **DUNG** vì còn mục đích chưa chứng minh căn cứ và biện pháp chưa được kiểm chứng.
 - Câu hỏi cho Pháp chế: tài xế có thuộc phạm vi người lao động để xem xét ngoại lệ lưu dữ liệu trên đám mây ở chặng sao lưu không, và hồ sơ chuyển dữ liệu hiện có bao phủ chặng nào? [DPIA và nguồn pháp lý](dpia.md) · [Bảng rủi ro và biện pháp](rui-ro.csv)
 
 **Kết luận:** Hồ sơ lab ghi rõ các mục đích, bản sao, giới hạn ẩn danh và điều kiện để đánh giá lại các tính năng. Phương án FaceCheck/SafeScore hiện tại dừng.
